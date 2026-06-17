@@ -1,0 +1,8 @@
+<view class="empty-state animate-fadeInUp">
+  <text class="empty-icon">{{icon}}</text>
+  <text class="empty-message">{{message}}</text>
+  <text class="empty-sub" wx:if="{{subMessage}}">{{subMessage}}</text>
+  <view class="empty-action" wx:if="{{actionText}}" bindtap="onAction">
+    <text class="action-text">{{actionText}}</text>
+  </view>
+</view>

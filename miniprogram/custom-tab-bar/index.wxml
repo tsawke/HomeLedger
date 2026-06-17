@@ -1,0 +1,54 @@
+<view class="tab-bar">
+  <!-- 首页 -->
+  <view class="tab-item {{selected === 0 ? 'active' : ''}}" data-index="0" data-path="{{list[0].pagePath}}" bindtap="switchTab">
+    <view class="tab-icon">
+      <view class="icon-home">
+        <view class="icon-home-roof {{selected === 0 ? 'active' : ''}}"></view>
+        <view class="icon-home-body {{selected === 0 ? 'active' : ''}}"></view>
+      </view>
+    </view>
+    <text class="tab-text">{{list[0].text}}</text>
+  </view>
+
+  <!-- 统计 -->
+  <view class="tab-item {{selected === 1 ? 'active' : ''}}" data-index="1" data-path="{{list[1].pagePath}}" bindtap="switchTab">
+    <view class="tab-icon">
+      <view class="icon-chart">
+        <view class="icon-bar bar-1 {{selected === 1 ? 'active' : ''}}"></view>
+        <view class="icon-bar bar-2 {{selected === 1 ? 'active' : ''}}"></view>
+        <view class="icon-bar bar-3 {{selected === 1 ? 'active' : ''}}"></view>
+      </view>
+    </view>
+    <text class="tab-text">{{list[1].text}}</text>
+  </view>
+
+  <!-- 中心 + 按钮 -->
+  <view class="tab-item center-btn-wrapper" bindtap="goAddRecord">
+    <view class="center-btn">
+      <view class="plus-line horizontal"></view>
+      <view class="plus-line vertical"></view>
+    </view>
+  </view>
+
+  <!-- 家庭 -->
+  <view class="tab-item {{selected === 2 ? 'active' : ''}}" data-index="2" data-path="{{list[2].pagePath}}" bindtap="switchTab">
+    <view class="tab-icon">
+      <view class="icon-family">
+        <view class="icon-person p1 {{selected === 2 ? 'active' : ''}}"></view>
+        <view class="icon-person p2 {{selected === 2 ? 'active' : ''}}"></view>
+      </view>
+    </view>
+    <text class="tab-text">{{list[2].text}}</text>
+  </view>
+
+  <!-- 我的 -->
+  <view class="tab-item {{selected === 3 ? 'active' : ''}}" data-index="3" data-path="{{list[3].pagePath}}" bindtap="switchTab">
+    <view class="tab-icon">
+      <view class="icon-profile">
+        <view class="icon-head {{selected === 3 ? 'active' : ''}}"></view>
+        <view class="icon-body-shape {{selected === 3 ? 'active' : ''}}"></view>
+      </view>
+    </view>
+    <text class="tab-text">{{list[3].text}}</text>
+  </view>
+</view>

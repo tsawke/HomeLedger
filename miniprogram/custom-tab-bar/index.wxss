@@ -1,0 +1,231 @@
+.tab-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 30rpx rgba(0, 0, 0, 0.06);
+  z-index: 999;
+  border-radius: 32rpx 32rpx 0 0;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+  padding-top: 12rpx;
+  transition: all 200ms ease;
+}
+
+.tab-item.active .tab-text {
+  color: #FF6B6B;
+  font-weight: 600;
+}
+
+.tab-icon {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4rpx;
+}
+
+.tab-text {
+  font-size: 20rpx;
+  color: #B2BEC3;
+  transition: color 200ms ease;
+}
+
+/* ============================================
+   Center + Button
+   ============================================ */
+.center-btn-wrapper {
+  position: relative;
+  top: -36rpx;
+  flex: 1;
+}
+
+.center-btn {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.4);
+  margin: 0 auto;
+  transition: transform 200ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.center-btn:active {
+  transform: scale(0.9);
+}
+
+.plus-line {
+  position: absolute;
+  background: #FFFFFF;
+  border-radius: 4rpx;
+}
+
+.plus-line.horizontal {
+  width: 36rpx;
+  height: 5rpx;
+}
+
+.plus-line.vertical {
+  width: 5rpx;
+  height: 36rpx;
+}
+
+/* ============================================
+   CSS Icons
+   ============================================ */
+
+/* Home Icon */
+.icon-home {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon-home-roof {
+  width: 0;
+  height: 0;
+  border-left: 18rpx solid transparent;
+  border-right: 18rpx solid transparent;
+  border-bottom: 16rpx solid #B2BEC3;
+  transition: border-color 200ms ease;
+}
+
+.icon-home-roof.active {
+  border-bottom-color: #FF6B6B;
+}
+
+.icon-home-body {
+  width: 28rpx;
+  height: 18rpx;
+  border: 3rpx solid #B2BEC3;
+  border-top: none;
+  border-radius: 0 0 4rpx 4rpx;
+  margin-top: -2rpx;
+  transition: border-color 200ms ease;
+}
+
+.icon-home-body.active {
+  border-color: #FF6B6B;
+}
+
+/* Chart Icon */
+.icon-chart {
+  width: 44rpx;
+  height: 38rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5rpx;
+}
+
+.icon-bar {
+  width: 9rpx;
+  border-radius: 3rpx 3rpx 0 0;
+  background: #B2BEC3;
+  transition: background 200ms ease;
+}
+
+.icon-bar.active {
+  background: #FF6B6B;
+}
+
+.icon-bar.bar-1 {
+  height: 16rpx;
+}
+
+.icon-bar.bar-2 {
+  height: 28rpx;
+}
+
+.icon-bar.bar-3 {
+  height: 22rpx;
+}
+
+/* Family Icon */
+.icon-family {
+  width: 44rpx;
+  height: 38rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-person {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  border: 3rpx solid #B2BEC3;
+  transition: border-color 200ms ease;
+}
+
+.icon-person.active {
+  border-color: #FF6B6B;
+}
+
+.icon-person.p1 {
+  position: relative;
+  z-index: 2;
+  margin-right: -6rpx;
+}
+
+.icon-person.p2 {
+  position: relative;
+  z-index: 1;
+}
+
+/* Profile Icon */
+.icon-profile {
+  width: 44rpx;
+  height: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon-head {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  border: 3rpx solid #B2BEC3;
+  transition: border-color 200ms ease;
+}
+
+.icon-head.active {
+  border-color: #FF6B6B;
+}
+
+.icon-body-shape {
+  width: 28rpx;
+  height: 12rpx;
+  border: 3rpx solid #B2BEC3;
+  border-bottom: none;
+  border-radius: 14rpx 14rpx 0 0;
+  margin-top: 4rpx;
+  transition: border-color 200ms ease;
+}
+
+.icon-body-shape.active {
+  border-color: #FF6B6B;
+}

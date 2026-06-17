@@ -1,0 +1,113 @@
+<view class="page-statistics page-enter">
+  <!-- 月份切换 -->
+  <view class="month-nav">
+    <view class="month-arrow" bindtap="prevMonth">
+      <view class="arrow-left"></view>
+    </view>
+    <text class="month-text">{{monthLabel}}</text>
+    <view class="month-arrow" bindtap="nextMonth">
+      <view class="arrow-right"></view>
+    </view>
+  </view>
+
+  <!-- 账本筛选 -->
+  <scroll-view scroll-x class="ledger-filter-bar" wx:if="{{ledgers.length > 0}}" enhanced show-scrollbar="{{false}}">
+    <view
+      class="ledger-tab {{selectedLedgerId === '' ? 'active' : ''}}"
+      data-id=""
+      bindtap="onLedgerFilter"
+    >全部</view>
+    <view
+      wx:for="{{ledgers}}"
+      wx:key="_id"
+      class="ledger-tab {{selectedLedgerId === item._id ? 'active' : ''}}"
+      data-id="{{item._id}}"
+      bindtap="onLedgerFilter"
+    >{{item.icon}} {{item.name}}</view>
+  </scroll-view>
+
+  <!-- 汇总卡片 -->
+  <view class="summary-card animate-cardPop">
+    <view class="summary-items glass-panel" style="padding: 24rpx; border-radius: 20rpx;">
+      <view class="stat-item">
+        <text class="stat-label">收入</text>
+        <text class="stat-value income">¥{{totalIncome}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">支出</text>
+        <text class="stat-value expense">¥{{totalExpense}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">结余</text>
+        <text class="stat-value">¥{{balance}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 视图切换 -->
+  <view class="view-toggle">
+    <view class="toggle-btn {{viewType === 'expense' ? 'active' : ''}} hover-scale" data-type="expense" bindtap="switchViewType">支出</view>
+    <view class="toggle-btn {{viewType === 'income' ? 'active' : ''}} hover-scale" data-type="income" bindtap="switchViewType">收入</view>
+  </view>
+
+  <!-- 每日柱状图 -->
+  <view class="chart-card" wx:if="{{dailyData.length > 0}}">
+    <text class="card-title">每日{{viewType === 'expense' ? '支出' : '收入'}}</text>
+    <scroll-view scroll-x class="bar-chart-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="bar-chart">
+        <view class="bar-col" wx:for="{{dailyData}}" wx:key="day">
+          <view class="bar-fill" style="height: {{item.barHeight}}%;background: {{viewType === 'expense' ? 'linear-gradient(180deg, #FF6B6B, #FF8E53)' : 'linear-gradient(180deg, #00B894, #4ECDC4)'}};"></view>
+          <text class="bar-label" wx:if="{{item.day % 5 === 1 || item.day === 1}}">{{item.day}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 分类排行 -->
+  <view class="ranking-card" wx:if="{{categoryRanking.length > 0}}">
+    <text class="card-title">分类排行</text>
+    <view class="ranking-list">
+      <view class="ranking-item animate-fadeInUp" wx:for="{{categoryRanking}}" wx:key="categoryId" style="animation-delay: {{index * 60}}ms;">
+        <view class="ranking-left">
+          <text class="ranking-icon">{{item.categoryIcon}}</text>
+          <view class="ranking-info">
+            <text class="ranking-name">{{item.categoryName}}</text>
+            <view class="ranking-bar-bg">
+              <view class="ranking-bar-fill" style="width: {{item.barWidth}}%;background: {{viewType === 'expense' ? '#FF6B6B' : '#00B894'}};"></view>
+            </view>
+          </view>
+        </view>
+        <view class="ranking-right">
+          <text class="ranking-amount">¥{{item.displayAmount}}</text>
+          <text class="ranking-percent">{{item.percentage}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成员统计 -->
+  <view class="member-card" wx:if="{{memberStats.length > 0}}">
+    <text class="card-title">成员统计</text>
+    <view class="member-list">
+      <view class="member-item" wx:for="{{memberStats}}" wx:key="openid">
+        <image class="member-avatar" src="{{item.avatar}}" wx:if="{{item.avatar}}" mode="aspectFill" />
+        <view class="member-avatar-placeholder" wx:else>
+          <text>{{item.name[0]}}</text>
+        </view>
+        <view class="member-info">
+          <text class="member-name">{{item.name}}</text>
+          <text class="member-count">{{item.count}}笔</text>
+        </view>
+        <view class="member-right">
+          <text class="member-amount">¥{{item.displayAmount}}</text>
+          <text class="member-percent">{{item.percentage}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state wx:if="{{!loading && categoryRanking.length === 0}}" icon="📊" message="暂无统计数据" subMessage="开始记账后这里会显示统计信息" />
+
+  <view class="safe-bottom"></view>
+</view>

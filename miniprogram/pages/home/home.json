@@ -1,0 +1,8 @@
+{
+    "navigationStyle": "custom",
+    "enablePullDownRefresh": true,
+    "usingComponents": {
+        "transaction-item": "/components/transactionItem/transactionItem",
+        "empty-state": "/components/emptyState/emptyState"
+    }
+}

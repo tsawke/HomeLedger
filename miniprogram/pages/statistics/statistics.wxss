@@ -1,0 +1,343 @@
+/* ============================================
+   统计 - Statistics Page
+   ============================================ */
+
+.page-statistics {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 16rpx 0;
+}
+
+/* Month Nav */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 0;
+}
+
+.month-arrow {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-left {
+  width: 14rpx;
+  height: 14rpx;
+  border-left: 4rpx solid var(--text-secondary);
+  border-bottom: 4rpx solid var(--text-secondary);
+  transform: rotate(45deg);
+}
+
+.arrow-right {
+  width: 14rpx;
+  height: 14rpx;
+  border-right: 4rpx solid var(--text-secondary);
+  border-top: 4rpx solid var(--text-secondary);
+  transform: rotate(45deg);
+}
+
+.month-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 32rpx;
+}
+
+/* Ledger Filter Bar */
+.ledger-filter-bar {
+  white-space: nowrap;
+  padding: 0 24rpx 12rpx;
+}
+
+.ledger-tab {
+  display: inline-block;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  margin-right: 12rpx;
+  box-shadow: var(--shadow-sm);
+  transition: all 200ms ease;
+}
+
+.ledger-tab.active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.3);
+}
+
+/* Summary Card */
+.summary-card {
+  margin: 0 24rpx 16rpx;
+  background: var(--card-bg);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: var(--shadow-md);
+}
+
+.summary-items {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 8rpx;
+}
+
+.stat-value {
+  font-size: 34rpx;
+  font-weight: 700;
+  font-family: 'DIN Alternate', 'Helvetica Neue', monospace;
+}
+
+.stat-value.income { color: var(--income); }
+.stat-value.expense { color: var(--expense); }
+
+/* View Toggle */
+.view-toggle {
+  display: flex;
+  margin: 16rpx 24rpx;
+  background: #F0F0F5;
+  border-radius: 999rpx;
+  padding: 4rpx;
+}
+
+.toggle-btn {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  border-radius: 999rpx;
+  transition: all 300ms ease;
+}
+
+.toggle-btn.active {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Chart Card */
+.chart-card {
+  margin: 16rpx 24rpx;
+  background: var(--card-bg);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.bar-chart-scroll {
+  width: 100%;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 200rpx;
+  gap: 4rpx;
+  padding: 0 4rpx;
+  min-width: 100%;
+}
+
+.bar-col {
+  flex: 1;
+  min-width: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar-fill {
+  width: 100%;
+  min-height: 0;
+  border-radius: 4rpx 4rpx 0 0;
+  transition: height 500ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bar-label {
+  font-size: 18rpx;
+  color: var(--text-light);
+  margin-top: 6rpx;
+}
+
+/* Ranking Card */
+.ranking-card {
+  margin: 16rpx 24rpx;
+  background: var(--card-bg);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.ranking-list {
+  padding: 0;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.ranking-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.ranking-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+  line-height: 1;
+}
+
+.ranking-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ranking-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.ranking-bar-bg {
+  height: 8rpx;
+  background: #F0F0F5;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.ranking-bar-fill {
+  height: 100%;
+  border-radius: 4rpx;
+  transition: width 600ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ranking-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 16rpx;
+}
+
+.ranking-amount {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'DIN Alternate', 'Helvetica Neue', monospace;
+}
+
+.ranking-percent {
+  font-size: 22rpx;
+  color: var(--text-light);
+}
+
+/* Member Card */
+.member-card {
+  margin: 16rpx 24rpx;
+  background: var(--card-bg);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.member-list {
+  padding: 0;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.member-item:last-child {
+  border-bottom: none;
+}
+
+.member-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.member-avatar-placeholder {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-name {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  display: block;
+}
+
+.member-count {
+  font-size: 22rpx;
+  color: var(--text-light);
+}
+
+.member-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.member-amount {
+  font-size: 28rpx;
+  font-weight: 600;
+  font-family: 'DIN Alternate', 'Helvetica Neue', monospace;
+}
+
+.member-percent {
+  font-size: 22rpx;
+  color: var(--text-light);
+}

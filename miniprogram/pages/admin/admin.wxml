@@ -1,0 +1,145 @@
+<view class="page-admin">
+  <!-- 权限检查中 -->
+  <view class="loading-state" wx:if="{{checking}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">权限验证中...</text>
+  </view>
+
+  <!-- 无权限 -->
+  <view class="no-permission" wx:elif="{{!isAdmin}}">
+    <text class="no-perm-icon">🔒</text>
+    <text class="no-perm-title">无访问权限</text>
+    <text class="no-perm-desc">此页面仅限管理员访问</text>
+  </view>
+
+  <!-- 管理后台主体 -->
+  <block wx:else>
+    <!-- 概览卡片 -->
+    <view class="summary-card">
+      <view class="summary-item">
+        <text class="summary-value">{{summary.totalUsers}}</text>
+        <text class="summary-label">用户</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-value">{{summary.totalFamilies}}</text>
+        <text class="summary-label">家庭</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-value">{{summary.totalLedgers}}</text>
+        <text class="summary-label">账本</text>
+      </view>
+    </view>
+
+    <!-- Tab 切换 -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === 'users' ? 'active' : ''}}" data-tab="users" bindtap="switchTab">
+        <text>👤 用户</text>
+      </view>
+      <view class="tab-item {{activeTab === 'families' ? 'active' : ''}}" data-tab="families" bindtap="switchTab">
+        <text>👨‍👩‍👧‍👦 家庭</text>
+      </view>
+      <view class="tab-item {{activeTab === 'ledgers' ? 'active' : ''}}" data-tab="ledgers" bindtap="switchTab">
+        <text>📒 账本</text>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+    </view>
+
+    <!-- ========== 用户列表 ========== -->
+    <view class="list-section" wx:if="{{activeTab === 'users' && !loading}}">
+      <view class="list-card" wx:for="{{users}}" wx:key="_id">
+        <view class="card-header">
+          <image class="card-avatar" wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <view class="card-avatar-default" wx:else>
+            <text>👤</text>
+          </view>
+          <view class="card-info">
+            <text class="card-name">{{item.nickName}}</text>
+            <text class="card-sub">注册：{{item.displayDate}}</text>
+          </view>
+        </view>
+        <view class="card-details">
+          <view class="detail-row">
+            <text class="detail-label">所属家庭</text>
+            <text class="detail-value">{{item.familyName}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">记账条数</text>
+            <text class="detail-value highlight">{{item.transactionCount}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">OpenID</text>
+            <text class="detail-value mono">{{item.openid}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-hint" wx:if="{{users.length === 0}}">
+        <text>暂无用户数据</text>
+      </view>
+    </view>
+
+    <!-- ========== 家庭列表 ========== -->
+    <view class="list-section" wx:if="{{activeTab === 'families' && !loading}}">
+      <view class="list-card" wx:for="{{families}}" wx:key="_id">
+        <view class="card-header">
+          <view class="card-avatar-default family-icon">
+            <text>🏠</text>
+          </view>
+          <view class="card-info">
+            <text class="card-name">{{item.name}}</text>
+            <text class="card-sub">创建于：{{item.displayDate}}</text>
+          </view>
+          <view class="member-badge">
+            <text>{{item.memberCount}}人</text>
+          </view>
+        </view>
+        <view class="card-details">
+          <view class="detail-row">
+            <text class="detail-label">邀请码</text>
+            <text class="detail-value mono invite-code">{{item.inviteCode}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">成员</text>
+            <view class="member-avatars">
+              <block wx:for="{{item.members}}" wx:for-item="member" wx:key="nickName">
+                <image class="mini-avatar" wx:if="{{member.avatarUrl}}" src="{{member.avatarUrl}}" mode="aspectFill" />
+                <view class="mini-avatar-default" wx:else>
+                  <text class="mini-avatar-text">{{member.nickName[0] || '?'}}</text>
+                </view>
+              </block>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="empty-hint" wx:if="{{families.length === 0}}">
+        <text>暂无家庭数据</text>
+      </view>
+    </view>
+
+    <!-- ========== 账本列表 ========== -->
+    <view class="list-section" wx:if="{{activeTab === 'ledgers' && !loading}}">
+      <view class="list-card" wx:for="{{ledgers}}" wx:key="_id">
+        <view class="card-header">
+          <view class="card-avatar-default ledger-icon">
+            <text>{{item.icon}}</text>
+          </view>
+          <view class="card-info">
+            <text class="card-name">{{item.name}}</text>
+            <text class="card-sub">{{item.familyName}}</text>
+          </view>
+          <view class="default-badge" wx:if="{{item.isDefault}}">
+            <text>默认</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-hint" wx:if="{{ledgers.length === 0}}">
+        <text>暂无账本数据</text>
+      </view>
+    </view>
+  </block>
+</view>

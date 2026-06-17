@@ -1,0 +1,177 @@
+<view class="page-family page-enter">
+  <!-- 有家庭 -->
+  <block wx:if="{{hasFamilyData}}">
+    <!-- 家庭卡片 -->
+    <view class="family-card animate-cardPop">
+      <view class="family-header">
+        <view class="family-icon-wrap">
+          <text class="family-icon-text">🏠</text>
+        </view>
+        <view class="family-info">
+          <text class="family-name">{{familyInfo.name}}</text>
+          <text class="family-member-count">{{members.length}}位成员</text>
+        </view>
+      </view>
+
+      <!-- 邀请码 -->
+      <view class="invite-section">
+        <view class="invite-header" bindtap="toggleInviteCode">
+          <text class="invite-label">邀请码</text>
+          <text class="invite-toggle">{{showInviteCode ? '隐藏' : '查看'}}</text>
+        </view>
+        <view class="invite-code-wrap {{showInviteCode ? 'show' : ''}}">
+          <view class="invite-code-display">
+            <text class="invite-code">{{inviteCode}}</text>
+            <view class="copy-btn hover-scale" bindtap="copyInviteCode">
+              <text class="copy-text">复制</text>
+            </view>
+          </view>
+          <text class="invite-hint">分享邀请码给家人，即可加入共享账本</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成员列表 -->
+    <view class="members-card animate-fadeInUp" style="animation-delay: 100ms;">
+      <text class="card-title">家庭成员</text>
+      <view class="member-list">
+        <view class="member-item" wx:for="{{members}}" wx:key="openid">
+          <image wx:if="{{item.avatarUrl}}" class="member-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="member-avatar-default">
+            <text>{{item.nickName[0] || '?'}}</text>
+          </view>
+          <view class="member-info">
+            <text class="member-name">{{item.nickName}}</text>
+            <text class="member-role {{item.role === 'owner' ? 'owner' : ''}}">{{item.role === 'owner' ? '创建者' : '成员'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 账本管理 -->
+    <view class="ledger-card animate-fadeInUp" style="animation-delay: 150ms;">
+      <view class="card-header">
+        <text class="card-title">📒 账本管理</text>
+        <view class="add-ledger-btn hover-scale" bindtap="showAddLedger">
+          <text>+ 新建</text>
+        </view>
+      </view>
+
+      <view class="ledger-list">
+        <view class="ledger-item" wx:for="{{ledgers}}" wx:key="_id">
+          <!-- 正常模式 -->
+          <block wx:if="{{renamingLedgerId !== item._id}}">
+            <view class="ledger-info">
+              <text class="ledger-icon">{{item.icon}}</text>
+              <text class="ledger-name">{{item.name}}</text>
+              <text class="ledger-tag" wx:if="{{item.isDefault}}">默认</text>
+            </view>
+            <view class="ledger-actions">
+              <text class="action-text" bindtap="renameLedger" data-ledger="{{item}}">改名</text>
+              <text class="action-text danger" wx:if="{{!item.isDefault}}" bindtap="deleteLedger" data-ledger="{{item}}">删除</text>
+            </view>
+          </block>
+          <!-- 改名模式 -->
+          <block wx:else>
+            <input
+              class="rename-input"
+              value="{{renamingName}}"
+              bindinput="onRenameInput"
+              focus="{{true}}"
+              maxlength="10"
+            />
+            <view class="ledger-actions">
+              <text class="action-text confirm" bindtap="confirmRename">确定</text>
+              <text class="action-text" bindtap="cancelRename">取消</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- 新建表单 -->
+      <view class="ledger-form {{showLedgerForm ? 'show' : ''}}" wx:if="{{showLedgerForm}}">
+        <input
+          class="form-input"
+          placeholder="输入账本名称，如：旅行基金"
+          value="{{newLedgerName}}"
+          bindinput="onLedgerNameInput"
+          focus="{{true}}"
+          maxlength="10"
+        />
+        <view class="ledger-form-actions">
+          <view class="form-btn cancel" bindtap="hideLedgerForm">取消</view>
+          <view class="form-btn confirm" bindtap="addLedger">创建</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出按钮 -->
+    <view class="leave-section animate-fadeInUp" style="animation-delay: 250ms;">
+      <view class="leave-btn" bindtap="leaveFamily">
+        <text class="leave-text">退出家庭</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 无家庭 -->
+  <block wx:if="{{!hasFamilyData && !loading && mode === ''}}">
+    <view class="no-family animate-fadeInUp">
+      <text class="no-family-icon">👨‍👩‍👧‍👦</text>
+      <text class="no-family-title">开始家庭共享记账</text>
+      <text class="no-family-desc">创建或加入一个家庭，与家人共享账本，一起管理家庭收支</text>
+
+      <view class="action-buttons">
+        <view class="action-btn primary" bindtap="showCreate">
+          <text class="action-icon">✨</text>
+          <text class="action-label">创建家庭</text>
+        </view>
+        <view class="action-btn secondary" bindtap="showJoin">
+          <text class="action-icon">🔗</text>
+          <text class="action-label">加入家庭</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 创建家庭表单 -->
+  <view class="form-modal {{mode === 'create' ? 'show' : ''}}" wx:if="{{mode === 'create'}}">
+    <view class="form-card animate-scaleIn">
+      <text class="form-title">创建家庭</text>
+      <input
+        class="form-input"
+        placeholder="给家庭起个名字，如：张家"
+        placeholder-class="form-placeholder"
+        value="{{familyName}}"
+        bindinput="onFamilyNameInput"
+        maxlength="10"
+        focus="{{true}}"
+      />
+      <view class="form-actions">
+        <view class="form-btn cancel" bindtap="cancelMode">取消</view>
+        <view class="form-btn confirm" bindtap="createFamily">创建</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加入家庭表单 -->
+  <view class="form-modal {{mode === 'join' ? 'show' : ''}}" wx:if="{{mode === 'join'}}">
+    <view class="form-card animate-scaleIn">
+      <text class="form-title">加入家庭</text>
+      <input
+        class="form-input code-input"
+        placeholder="请输入6位邀请码"
+        placeholder-class="form-placeholder"
+        value="{{inviteCodeInput}}"
+        bindinput="onInviteCodeInput"
+        maxlength="6"
+        focus="{{true}}"
+      />
+      <view class="form-actions">
+        <view class="form-btn cancel" bindtap="cancelMode">取消</view>
+        <view class="form-btn confirm" bindtap="joinFamily">加入</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

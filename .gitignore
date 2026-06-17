@@ -1,0 +1,6 @@
+
+
+# Local configuration and private data
+/miniprogram/envList.js
+/project.config.json
+/project.private.config.json

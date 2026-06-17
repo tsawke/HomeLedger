@@ -1,0 +1,16 @@
+<scroll-view scroll-y class="category-scroll" enhanced show-scrollbar="{{false}}">
+  <view class="category-grid">
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="category-item {{selected === item.id ? 'active' : ''}} hover-scale"
+      data-id="{{item.id}}"
+      bindtap="onSelect"
+    >
+      <view class="category-icon-wrapper" style="background: {{selected === item.id ? item.color + '18' : '#F5F5FA'}};">
+        <text class="category-icon">{{item.icon}}</text>
+      </view>
+      <text class="category-name {{selected === item.id ? 'active' : ''}}">{{item.name}}</text>
+    </view>
+  </view>
+</scroll-view>

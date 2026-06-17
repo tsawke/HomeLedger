@@ -1,0 +1,156 @@
+/* ============================================
+   记录详情 - Record Detail Page
+   ============================================ */
+
+.page-detail {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 16rpx 0;
+}
+
+/* Amount Card */
+.amount-card {
+  margin: 16rpx 24rpx;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.amount-card.expense {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+}
+
+.amount-card.income {
+  background: linear-gradient(135deg, #00B894, #4ECDC4);
+}
+
+.detail-icon {
+  font-size: 64rpx;
+  margin-bottom: 12rpx;
+  line-height: 1;
+}
+
+.detail-category {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 16rpx;
+}
+
+.detail-amount {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-family: 'DIN Alternate', 'Helvetica Neue', monospace;
+  margin-bottom: 8rpx;
+}
+
+.detail-type {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4rpx 20rpx;
+  border-radius: 999rpx;
+}
+
+/* Info Card */
+.info-card {
+  margin: 16rpx 24rpx;
+  background: var(--card-bg);
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.creator-info {
+  display: flex;
+  align-items: center;
+}
+
+.creator-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+}
+
+/* Actions */
+.actions {
+  margin: 48rpx 24rpx;
+  opacity: 0;
+  animation-fill-mode: forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.edit-btn {
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  box-shadow: 0 4rpx 12rpx rgba(108, 92, 231, 0.3);
+}
+
+.edit-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.delete-btn {
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid var(--expense);
+}
+
+.delete-text {
+  font-size: 28rpx;
+  color: var(--expense);
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}

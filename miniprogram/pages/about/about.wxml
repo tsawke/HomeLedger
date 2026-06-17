@@ -1,0 +1,34 @@
+<view class="page-about">
+    <!-- 头部信息 -->
+    <view class="header animate-fadeInUp">
+        <view class="app-icon">
+            <text class="icon-emoji">📒</text>
+        </view>
+        <view class="app-name">和家账 HomeLedger</view>
+        <view class="app-version">v{{version}}</view>
+        <view class="app-desc">家庭共享记账小程序，让家庭财务管理更简单。</view>
+    </view>
+
+    <!-- 更新日志 -->
+    <view class="changelog-container animate-fadeInUp" style="animation-delay: 100ms;">
+        <view class="changelog-title">更新记录</view>
+        <view class="changelog-list">
+            <block wx:for="{{updates}}" wx:key="version">
+                <view class="changelog-item">
+                    <view class="version-header">
+                        <text class="version-num">v{{item.version}}</text>
+                        <text class="version-date">{{item.date}}</text>
+                    </view>
+                    <view class="update-details">
+                        <block wx:for="{{item.details}}" wx:for-item="detail" wx:key="*this">
+                            <view class="detail-line">
+                                <text class="detail-dot">•</text>
+                                <text class="detail-text">{{detail}}</text>
+                            </view>
+                        </block>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+</view>

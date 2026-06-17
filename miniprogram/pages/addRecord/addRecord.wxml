@@ -1,0 +1,115 @@
+<view class="page-add-record page-slide-enter">
+  <!-- 账本选择 -->
+  <scroll-view scroll-x class="ledger-picker" wx:if="{{ledgers.length > 0}}" enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{ledgers}}"
+      wx:key="_id"
+      class="ledger-pill {{selectedLedger._id === item._id ? 'active' : ''}} hover-scale"
+      data-index="{{index}}"
+      bindtap="onLedgerSelect"
+    >
+      <text class="pill-icon">{{item.icon}}</text>
+      <text class="pill-name">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 类型切换 -->
+  <view class="type-toggle">
+    <view class="toggle-item {{type === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="switchType">
+      <text>支出</text>
+    </view>
+    <view class="toggle-item {{type === 'income' ? 'active' : ''}}" data-type="income" bindtap="switchType">
+      <text>收入</text>
+    </view>
+    <view class="toggle-slider {{type === 'income' ? 'right' : ''}}"></view>
+  </view>
+
+  <!-- 金额显示 -->
+  <view class="amount-display animate-cardPop">
+    <text class="currency-sign">¥</text>
+    <view class="amount-content">
+      <text class="amount-value {{type === 'expense' ? 'expense' : 'income'}} {{inputMode === 'expression' ? 'expr-amount' : ''}}">{{amount}}</text>
+      <text class="preview-result" wx:if="{{previewResult}}">{{previewResult}}</text>
+    </view>
+  </view>
+
+  <!-- 分类选择 -->
+  <view class="category-section stagger-item delay-2">
+    <category-grid
+      type="{{type}}"
+      selected="{{selectedCategory.id}}"
+      bind:select="onCategorySelect"
+    />
+  </view>
+
+  <!-- 日期和备注 -->
+  <view class="extra-inputs">
+    <view class="input-row">
+      <text class="input-label">📅</text>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <text class="input-value">{{dateDisplay}}</text>
+      </picker>
+    </view>
+    <view class="input-row">
+      <text class="input-label">📝</text>
+      <input
+        class="note-input"
+        placeholder="添加备注..."
+        placeholder-class="note-placeholder"
+        value="{{note}}"
+        bindinput="onNoteInput"
+        maxlength="50"
+      />
+    </view>
+  </view>
+
+  <!-- 数字键盘 -->
+  <view class="keyboard">
+    <view class="keyboard-main">
+      <!-- 模式切换按钮 -->
+      <view class="mode-toggle-row">
+        <view class="mode-toggle-btn" bindtap="toggleInputMode" hover-class="key-hover">
+          <text class="mode-icon">{{inputMode === 'simple' ? '🔢' : '🧮'}}</text>
+          <text class="mode-label">{{inputMode === 'simple' ? '精简' : '计算'}}</text>
+        </view>
+        <view class="mode-toggle-btn key-del-wide" data-key="del" bindtap="onKeyTap" hover-class="key-hover">
+          <view class="del-icon">
+            <view class="del-arrow"></view>
+            <view class="del-x">×</view>
+          </view>
+        </view>
+      </view>
+      <!-- 精简模式键盘 -->
+      <view class="keyboard-grid" wx:if="{{inputMode === 'simple'}}">
+        <view
+          wx:for="{{keys}}"
+          wx:key="*this"
+          class="key-btn {{!item ? 'key-empty' : ''}}"
+          data-key="{{item}}"
+          bindtap="{{item ? 'onKeyTap' : ''}}"
+          hover-class="{{item ? 'key-hover' : ''}}"
+        >
+          <text wx:if="{{item}}">{{item}}</text>
+        </view>
+      </view>
+      <!-- 计算模式键盘 -->
+      <view class="keyboard-grid expr-grid" wx:else>
+        <view
+          wx:for="{{expressionKeys}}"
+          wx:key="*this"
+          class="key-btn {{item === '()' ? 'key-bracket' : ''}} {{item === '+' || item === '-' || item === '*' || item === '/' ? 'key-operator' : ''}}"
+          data-key="{{item}}"
+          bindtap="onKeyTap"
+          hover-class="key-hover"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="keyboard-submit" bindtap="onSubmit">
+      <view class="submit-btn {{submitting ? 'disabled' : ''}}">
+        <text class="submit-text">{{submitting ? (isEdit ? '修改中...' : '保存中...') : (isEdit ? '修改' : '记一笔')}}</text>
+      </view>
+    </view>
+  </view>
+</view>

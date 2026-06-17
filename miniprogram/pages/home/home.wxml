@@ -1,0 +1,133 @@
+<view class="page-home page-enter">
+  <!-- 自定义导航栏 + 渐变头部 -->
+  <view class="header" style="padding-top: {{statusBarHeight}}px;">
+    <!-- 状态栏占位 -->
+    <view style="height: {{statusBarHeight}}px;"></view>
+
+    <!-- 顶部栏 -->
+    <view class="nav-bar">
+      <view class="nav-title">和家账</view>
+      <view class="nav-family" wx:if="{{familyInfo}}">
+        <text class="family-name">{{familyInfo.name}}</text>
+      </view>
+    </view>
+
+    <!-- 月份选择 -->
+    <view class="month-selector">
+      <view class="month-arrow" bindtap="prevMonth">
+        <view class="arrow-left"></view>
+      </view>
+      <text class="month-label">{{monthLabel}}</text>
+      <view class="month-arrow" bindtap="nextMonth">
+        <view class="arrow-right"></view>
+      </view>
+    </view>
+
+    <!-- 账本筛选 -->
+    <scroll-view scroll-x class="ledger-filter" wx:if="{{ledgers.length > 0}}" enhanced show-scrollbar="{{false}}">
+      <view
+        class="filter-pill {{selectedLedgerId === '' ? 'active' : ''}}"
+        data-id=""
+        bindtap="onLedgerFilter"
+      >全部</view>
+      <view
+        wx:for="{{ledgers}}"
+        wx:key="_id"
+        class="filter-pill {{selectedLedgerId === item._id ? 'active' : ''}}"
+        data-id="{{item._id}}"
+        bindtap="onLedgerFilter"
+      >{{item.icon}} {{item.name}}</view>
+    </scroll-view>
+
+    <!-- 汇总卡片 -->
+    <view class="summary-card {{headerAnimated ? 'animated' : ''}}">
+      <view class="summary-row">
+        <view class="summary-item">
+          <text class="summary-label">收入</text>
+          <text class="summary-value income">{{totalIncome}}</text>
+        </view>
+        <view class="summary-divider"></view>
+        <view class="summary-item">
+          <text class="summary-label">支出</text>
+          <text class="summary-value expense">{{totalExpense}}</text>
+        </view>
+        <view class="summary-divider"></view>
+        <view class="summary-item">
+          <text class="summary-label">结余</text>
+          <text class="summary-value">{{balance}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 波浪分割线 -->
+    <view class="wave-divider">
+      <view class="wave"></view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content">
+    <!-- 无家庭提示 -->
+    <view class="no-family-card" wx:if="{{!hasFamilyData && !loading}}">
+      <empty-state
+        icon="👨‍👩‍👧‍👦"
+        message="还没有加入家庭"
+        subMessage="创建或加入一个家庭开始共享记账"
+        actionText="前往设置"
+        bind:action="goFamily"
+      />
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-skeleton" wx:if="{{loading}}">
+      <view class="skeleton-item" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+        <view class="skeleton skeleton-icon"></view>
+        <view class="skeleton-info">
+          <view class="skeleton skeleton-line-1"></view>
+          <view class="skeleton skeleton-line-2"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 交易列表 -->
+    <block wx:if="{{!loading && hasFamilyData}}">
+      <view class="section-header" wx:if="{{groupedTransactions.length > 0}}">
+        <text class="section-title">交易明细</text>
+        <text class="section-count">共{{transactions.length}}笔</text>
+      </view>
+
+      <view
+        class="date-group stagger-item"
+        wx:for="{{groupedTransactions}}"
+        wx:key="date"
+        style="animation-delay: {{index * 80}}ms;"
+      >
+        <view class="date-header">
+          <text class="date-label">{{item.label}}</text>
+          <text class="date-total">{{item.dayTotal >= 0 ? '+' : ''}}{{item.dayTotal / 100}}</text>
+        </view>
+        <view class="date-transactions">
+          <transaction-item
+            wx:for="{{item.items}}"
+            wx:for-item="tx"
+            wx:key="_id"
+            item="{{tx}}"
+            bind:tap="onTransactionTap"
+          />
+        </view>
+      </view>
+
+      <empty-state
+        wx:if="{{groupedTransactions.length === 0}}"
+        icon="📝"
+        message="本月暂无记录"
+        subMessage="点击下方 + 按钮开始记账"
+        actionText="开始记账"
+        bind:action="goAddRecord"
+      />
+    </block>
+  </view>
+
+  <!-- 底部安全距离 -->
+  <view class="safe-bottom"></view>
+</view>

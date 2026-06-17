@@ -1,0 +1,21 @@
+<view class="transaction-item hover-scale" bindtap="onTap" hover-class="none">
+  <!-- 分类图标 -->
+  <view class="item-icon" style="background: {{item.type === 'income' ? 'rgba(0,184,148,0.1)' : 'rgba(255,107,107,0.1)'}};">
+    <text class="icon-emoji">{{item.categoryIcon}}</text>
+  </view>
+
+  <!-- 中间信息 -->
+  <view class="item-info">
+    <view class="item-main">
+      <text class="item-category">{{item.categoryName}}</text>
+      <text class="item-amount {{item.type === 'income' ? 'income' : 'expense'}}">{{displayAmount}}</text>
+    </view>
+    <view class="item-sub">
+      <text class="item-note" wx:if="{{item.note}}">{{item.note}}</text>
+      <view class="item-meta">
+        <image wx:if="{{showCreator && item.creatorAvatar}}" class="creator-avatar" src="{{item.creatorAvatar}}" mode="aspectFill" />
+        <text class="item-time">{{displayDate}}</text>
+      </view>
+    </view>
+  </view>
+</view>

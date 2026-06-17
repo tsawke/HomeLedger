@@ -1,0 +1,292 @@
+/* ============================================
+   管理后台 - Admin Page
+   ============================================ */
+
+.page-admin {
+  min-height: 100vh;
+  background: #1A1A2E;
+  padding-bottom: 40rpx;
+}
+
+/* Loading & Permission States */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  gap: 20rpx;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.2);
+  border-top-color: #FF6B6B;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.no-permission {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  gap: 16rpx;
+}
+
+.no-perm-icon {
+  font-size: 80rpx;
+  line-height: 1;
+}
+
+.no-perm-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.no-perm-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Summary Card */
+.summary-card {
+  margin: 24rpx 24rpx 0;
+  background: linear-gradient(135deg, #2D3436 0%, #636E72 100%);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  padding: 40rpx 0;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.3);
+}
+
+.summary-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.summary-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-family: 'DIN Alternate', 'Helvetica Neue', monospace;
+}
+
+.summary-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.summary-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Tab Bar */
+.tab-bar {
+  display: flex;
+  margin: 24rpx 24rpx 0;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+  padding: 6rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.5);
+  border-radius: 12rpx;
+  transition: all 200ms ease;
+}
+
+.tab-item.active {
+  background: rgba(255, 107, 107, 0.2);
+  color: #FF6B6B;
+  font-weight: 600;
+}
+
+/* List Section */
+.list-section {
+  padding: 16rpx 24rpx 0;
+}
+
+/* List Card */
+.list-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+}
+
+.card-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.card-avatar-default {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.card-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.card-sub {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Card Details */
+.card-details {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.detail-value {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.detail-value.highlight {
+  color: #FF6B6B;
+  font-weight: 600;
+  font-size: 28rpx;
+}
+
+.detail-value.mono {
+  font-family: 'Menlo', 'Courier New', monospace;
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.3);
+  max-width: 360rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-value.invite-code {
+  font-size: 28rpx;
+  color: #FDCB6E;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+
+/* Member Badge */
+.member-badge {
+  padding: 6rpx 16rpx;
+  background: rgba(108, 92, 231, 0.2);
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: #A29BFE;
+  font-weight: 500;
+}
+
+/* Default Badge */
+.default-badge {
+  padding: 6rpx 16rpx;
+  background: rgba(0, 184, 148, 0.2);
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: #00B894;
+  font-weight: 500;
+}
+
+/* Member Avatars */
+.member-avatars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.mini-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.mini-avatar-default {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-avatar-text {
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Ledger/Family Icons */
+.family-icon,
+.ledger-icon {
+  font-size: 32rpx;
+}
+
+/* Empty */
+.empty-hint {
+  text-align: center;
+  padding: 80rpx 0;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.3);
+}

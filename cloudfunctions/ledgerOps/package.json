@@ -1,0 +1,9 @@
+{
+    "name": "ledger-ops",
+    "version": "1.0.0",
+    "description": "HomeLedger ledger operations cloud function",
+    "main": "index.js",
+    "dependencies": {
+        "wx-server-sdk": "~2.6.3"
+    }
+}

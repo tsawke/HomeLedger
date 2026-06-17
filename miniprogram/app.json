@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/statistics/statistics",
+    "pages/family/family",
+    "pages/profile/profile",
+    "pages/addRecord/addRecord",
+    "pages/recordDetail/recordDetail",
+    "pages/about/about",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "backgroundColor": "#F8F9FD",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF6B6B",
+    "navigationBarTitleText": "和家账",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#B2BEC3",
+    "selectedColor": "#FF6B6B",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/statistics/statistics",
+        "text": "统计"
+      },
+      {
+        "pagePath": "pages/family/family",
+        "text": "家庭"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

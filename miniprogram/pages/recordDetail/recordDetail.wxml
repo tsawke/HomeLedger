@@ -1,0 +1,43 @@
+<view class="page-detail page-slide-enter" wx:if="{{!loading && record}}">
+  <!-- 金额卡片 -->
+  <view class="amount-card {{record.type === 'income' ? 'income' : 'expense'}} animate-cardPop">
+    <text class="detail-icon">{{record.categoryIcon}}</text>
+    <text class="detail-category">{{record.categoryName}}</text>
+    <text class="detail-amount">{{displayAmount}}</text>
+    <text class="detail-type">{{record.type === 'income' ? '收入' : '支出'}}</text>
+  </view>
+
+  <!-- 详情信息 -->
+  <view class="info-card animate-fadeInUp" style="animation-delay: 100ms;">
+    <view class="info-row">
+      <text class="info-label">日期</text>
+      <text class="info-value">{{displayDate}}</text>
+    </view>
+    <view class="info-row" wx:if="{{record.note}}">
+      <text class="info-label">备注</text>
+      <text class="info-value">{{record.note}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">记录人</text>
+      <view class="creator-info">
+        <image wx:if="{{record.creatorAvatar}}" class="creator-avatar" src="{{record.creatorAvatar}}" mode="aspectFill" />
+        <text class="info-value">{{record.creatorName || '未知'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions animate-fadeInUp" style="animation-delay: 200ms;" wx:if="{{isCreator || isOwner}}">
+    <view class="edit-btn hover-scale" bindtap="editRecord">
+      <text class="edit-text">编辑记录</text>
+    </view>
+    <view class="delete-btn hover-scale" bindtap="deleteRecord">
+      <text class="delete-text">删除记录</text>
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+</view>
